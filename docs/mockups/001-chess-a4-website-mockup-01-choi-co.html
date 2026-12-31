@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1 – Chơi cờ · Chess A4 (mockup)</title>
+<style>
+:root{color-scheme:light;--bg:#f4f1ea;--sf:#fff;--sf2:#f7f4ee;--bd:#111;--tx:#111;--mu:#55534d;--ac:#b8f400;--pk:#d6237a;--vi:#5b3df5;--bw:2px;--sh:4px 4px 0 #111;--l:#f0e2c4;--d:#a9764a;--hl:rgba(184,244,0,.6);--wf:#fff;--ws:#1b1b1b;--bf:#26262e;--bs:#f4f4f8}
+[data-theme=dark]{color-scheme:dark;--bg:#07070b;--sf:#121219;--sf2:#1a1a24;--bd:#272735;--tx:#f4f4f8;--mu:#9a9ab0;--ac:#c6ff3d;--bw:1px;--sh:none}
+[data-board=wood]{--l:#f0e2c4;--d:#a9764a}
+[data-board=ocean]{--l:#dcebf5;--d:#4d82a8}
+[data-board=neon]{--l:#2b2250;--d:#120d28;--hl:rgba(34,211,238,.5);--wf:#c6ff3d;--ws:#07070b;--bf:#ff4fa3;--bs:#07070b;--dot:rgba(34,211,238,.75)}
+[data-board=paper]{--l:#fffdf6;--d:#d9d3c3}
+[data-board=cvd]{--l:#fbf3d5;--d:#3b6ea8;--hl:rgba(255,176,0,.75)}
+[data-board=candy]{--l:#fff0f6;--d:#ff9fc4;--wf:#fff;--bf:#6a3fd0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,"Segoe UI",Roboto,"DejaVu Sans",sans-serif}
+button,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:10px;padding:12px 24px;border-bottom:1px solid var(--bd)}
+.logo{display:flex;align-items:center;gap:7px;font-weight:900;font-size:20px;letter-spacing:-.03em}.logo a{color:inherit;text-decoration:none}
+.logo .a4{background:var(--ac);color:#07070b;border-radius:7px;padding:1px 8px}
+nav{display:flex;gap:4px;margin:0 auto}nav a{padding:8px 13px;border-radius:99px;color:inherit;text-decoration:none;font-weight:650;font-size:14px}nav a.on{background:var(--tx);color:var(--bg)}
+.pill{min-height:44px;padding:0 14px;border:var(--bw) solid var(--bd);border-radius:99px;background:var(--sf);font-weight:650;font-size:14px;cursor:pointer;white-space:nowrap}
+.pill.on{background:var(--ac);color:#07070b}.menu{display:none}
+main{max-width:1240px;margin:0 auto;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px}
+.card{background:var(--sf);border:var(--bw) solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:900;letter-spacing:-.02em}
+.pl{display:flex;align-items:center;gap:10px;font-weight:650;margin:2px 0 10px}.pl small{color:var(--mu);font-weight:450}.pl .ck{margin-left:auto;font:700 20px ui-monospace,Consolas,"DejaVu Sans Mono",monospace;background:var(--sf2);border-radius:10px;padding:3px 11px}.pl .ck.run{background:var(--ac);color:#07070b}
+.pl.b{margin:12px 0 2px}.av{width:36px;height:36px;border-radius:11px;background:var(--vi);display:grid;place-items:center;color:#fff;font-weight:900}
+.stage{max-width:620px;margin:auto;perspective:1300px}
+#bd{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:3px solid var(--bd);border-radius:10px;overflow:hidden}
+.sq{position:relative;background:var(--l)}.sq.k{background:var(--d)}.sq.h::before{content:"";position:absolute;inset:0;background:var(--hl)}
+.sq.t::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--dot,rgba(10,10,20,.38))}
+.sq svg{position:absolute;inset:3%;width:94%;height:94%}.sq i{position:absolute;font:700 11px/1 system-ui;right:3px;bottom:3px;font-style:normal;color:#111;opacity:.75}.sq i.r{left:3px;top:3px;right:auto;bottom:auto}
+.sq.k i{color:#fff;opacity:.95}[data-board=candy] .sq.k i,[data-board=paper] .sq.k i{color:#111}[data-board=neon] .sq i{color:#fff}
+[data-view="25"] #bd{transform:rotateX(38deg);transform-style:preserve-3d;overflow:visible;box-shadow:0 16px 0 var(--d),0 20px 0 var(--bd)}
+[data-view="25"] .sq{transform-style:preserve-3d}[data-view="25"] .sq svg{transform-origin:50% 92%;transform:rotateX(-38deg) scale(1.12)}[data-view="25"] .stage{margin-top:-46px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.tools{margin-top:16px;justify-content:center}
+aside{display:grid;gap:16px;align-content:start}
+.ch{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:end;background:linear-gradient(135deg,#5b3df5,#c71f70);color:#fff}
+.say{align-self:center;background:#fff;color:#111;border:2px solid #111;border-radius:16px;padding:10px 12px;font-size:15px;font-weight:650;position:relative}.say::before{content:"";position:absolute;left:-10px;bottom:22px;border:8px solid transparent;border-right-color:#111;border-left:0}
+.nm{font-weight:900}.nm small{display:block;font-weight:450}
+.ch .row{grid-column:1/-1}.ch .pill{background:rgba(7,7,11,.4);border-color:rgba(255,255,255,.6);color:#fff}
+.mv{display:grid;grid-template-columns:30px 1fr 1fr;font:15px/1.9 ui-monospace,Consolas,"DejaVu Sans Mono",monospace}.mv b{background:var(--ac);color:#07070b;border-radius:6px;padding:0 7px;justify-self:start}.mv span{color:var(--mu)}
+.cmd{display:flex;gap:8px;margin-top:10px}.cmd input{flex:1;min-width:0;border:var(--bw) solid var(--bd);border-radius:99px;background:var(--sf2);padding:0 16px;min-height:44px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sw button{border:var(--bw) solid var(--bd);border-radius:14px;background:var(--sf2);padding:7px;font-size:13px;font-weight:650;cursor:pointer;min-height:44px}.sw button.on{outline:3px solid var(--vi);outline-offset:1px}
+.sw u{display:block;height:28px;border-radius:7px;margin-bottom:4px;background:conic-gradient(var(--d) 25%,var(--l) 0 50%,var(--d) 0 75%,var(--l) 0) 0 0/28px 28px}
+.note{color:var(--mu);font-size:13px;margin:8px 0 0}
+@media(max-width:900px){nav{display:none}.menu{display:block}header{padding:10px 12px;gap:8px}.logo{margin-right:auto;font-size:18px}header .srch{display:none}
+main{grid-template-columns:minmax(0,1fr);padding:12px;gap:14px}.bc{padding:10px;border-radius:18px}.ch{grid-template-columns:84px 1fr;padding:12px}.tools{flex-wrap:nowrap;overflow:auto;justify-content:flex-start;padding-bottom:4px}[data-view="25"] .stage{margin-top:-18px}aside{display:contents}.ch{order:-1}}
+</style></head>
+<body data-board="wood" data-view="2">
+<header>
+<button class="pill menu" aria-label="Menu">☰</button>
+<div class="logo"><svg width="30" height="30" viewBox="0 0 45 45" style="--wf:var(--tx);--ws:var(--bg)"><use href="#n" class="w"/></svg><a href="https://cva4.com/chess/">Chess</a><a class="a4" href="https://cva4.com/">A4</a></div>
+<nav><a href="#">Học chơi</a><a class="on" href="#">Chơi cờ</a><a href="#">Ván kinh điển</a><a href="#">Cờ thế</a><a href="#">Tin tức</a><a href="#">Mua sắm</a></nav>
+<button class="pill">VI</button><button class="pill" id="th">Tối</button>
+</header>
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="p"><circle cx="22.5" cy="14" r="6"/><path d="M17 20h11l-2 3c1 6 3 8 6 11H13c3-3 5-5 6-11zM11 34h23v5H11z"/></g>
+<g id="r"><path d="M12 8h5v4h3V8h5v4h3V8h5v9l-4 3v11l3 3H13l3-3V20l-4-3zM10 34h25v5H10z"/></g>
+<g id="n"><path d="M14 34c0-9 9-11 9-17-3 3-7 4-10 6l-4-4c2-5 6-9 10-11l1-4 4 3c8 1 11 10 10 27zM10 34h26v5H10z"/><circle class="e" cx="19" cy="14.500" r="1.400"/></g>
+<g id="b"><circle cx="22.500" cy="7" r="2.500"/><path d="M22.500 9c6 4 9 9 8 14-1 3-3 4-4 5l2 6h-12l2-6c-1-1-3-2-4-5-1-5 2-10 8-14zM11 34h23v5H11z"/><path class="ln" d="M22.500 15v9M18.500 19h8"/></g>
+<g id="q"><path d="M8 13l6 9 2-13 6.500 12L29 9l2 13 6-9-4 21H12zM10 34h25v5H10z"/><circle cx="8" cy="11" r="2.200"/><circle cx="16" cy="7.500" r="2.200"/><circle cx="29" cy="7.500" r="2.200"/><circle cx="37" cy="11" r="2.200"/></g>
+<g id="k"><path d="M21 4h3v3h3v3h-3v4h-3v-4h-3V7h3zM22.500 14c4 0 5 3 5 5 5-3 11 0 9 6-1 4-4 6-5 9h-18c-1-3-4-5-5-9-2-6 4-9 9-6 0-2 1-5 5-5zM11 34h23v5H11z"/></g>
+</defs></svg>
+<style>.w{fill:var(--wf);stroke:var(--ws)}.bk{fill:var(--bf);stroke:var(--bs)}.w,.bk{stroke-width:1.500;stroke-linejoin:round}.w .e{fill:var(--ws)}.ln{fill:none}</style>
+<main>
+<section class="card bc">
+<div class="pl"><div class="av">R</div><div>Rô-bốt A4 <small>· Stockfish Lite · Cấp 4</small></div><div class="ck">4:12</div></div>
+<div class="stage"><div id="bd"></div></div>
+<div class="pl b"><div class="av" style="background:var(--pk)">B</div><div>Bạn <small>· Quân trắng · Đến lượt</small></div><div class="ck run">3:58</div></div>
+<div class="row tools"><button class="pill">Ván mới</button><button class="pill">Đi lại</button><button class="pill">Gợi ý</button><button class="pill">Xoay bàn</button><button class="pill">Phân tích</button><button class="pill">Chia sẻ</button></div>
+</section>
+<aside>
+<section class="card ch">
+<svg viewBox="0 0 120 140" role="img" aria-label="Rô-bốt A4"><path d="M60 8v14" stroke="#111" stroke-width="4"/><circle cx="60" cy="8" r="6" fill="#b8f400" stroke="#111" stroke-width="3"/><rect x="18" y="20" width="84" height="62" rx="24" fill="#fff" stroke="#111" stroke-width="4"/><rect x="29" y="32" width="62" height="38" rx="16" fill="#15151f"/><circle cx="47" cy="48" r="6" fill="#b8f400"/><path d="M68 49q6-8 12 0" stroke="#b8f400" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M51 60q9 7 18 0" stroke="#b8f400" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M32 138c0-34 10-48 28-48s28 14 28 48z" fill="#fff" stroke="#111" stroke-width="4"/><path d="M34 106Q14 108 12 90M86 106q20-4 22-24" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="45" y="103" width="30" height="20" rx="6" fill="#b8f400" stroke="#111" stroke-width="3"/><text x="60" y="118" text-anchor="middle" font-size="14" font-weight="900" fill="#111" font-family="system-ui,DejaVu Sans">A4</text></svg>
+<div class="say">“Mã f6!” Mình đang nhắm tốt e4 của bạn đấy. Bạn giữ hay phản công ở trung tâm?</div>
+<div class="row"><button class="pill">Đổi nhân vật</button><button class="pill">2D / 3D</button><button class="pill">Tắt tiếng</button></div>
+</section>
+<section class="card"><h2>Khai cuộc Ý · C54</h2>
+<div class="mv"><span>1.</span>e4<div>e5</div><span>2.</span>Nf3<div>Nc6</div><span>3.</span>Bc4<div>Bc5</div><span>4.</span>c3<b>Nf6</b></div>
+<div class="cmd"><input aria-label="Nhập nước đi" placeholder="Gõ nước đi, ví dụ d4"><button class="pill on">Nói</button></div></section>
+<section class="card"><h2>Góc nhìn</h2><div class="row" id="vw"><button class="pill on" data-v="2">2D</button><button class="pill" data-v="25">2.5D</button><button class="pill" data-v="2">3D</button></div>
+<h2 style="margin-top:16px">Mẫu bàn cờ</h2><div class="sw" id="sw"></div><p class="note">6 trong 20 mẫu dự kiến. Mẫu 3D không vẽ trong bản này.</p></section>
+</aside></main>
+<script>
+const F="r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R",hl=["g8","f6"],tg=["d3","d4"],bd=document.getElementById("bd");
+F.split("/").forEach((row,r)=>{let c=0;const add=p=>{const s="abcdefgh"[c]+(8-r),e=document.createElement("div");e.className="sq"+((r+c)%2?" k":"")+(hl.includes(s)?" h":"")+(tg.includes(s)?" t":"");
+e.innerHTML=(p?`<svg viewBox="0 0 45 45"><use href="#${p.toLowerCase()}" class="${p<"a"?"w":"bk"}"/></svg>`:"")+(r==7?`<i>${s[0]}</i>`:"")+(c==0?`<i class="r">${8-r}</i>`:"");bd.append(e);c++};
+for(const x of row)if(x>0)for(let i=0;i<+x;i++)add();else add(x)});
+const B=[["wood","Gỗ"],["ocean","Biển"],["neon","Neon"],["paper","Giấy"],["cvd","Mù màu"],["candy","Trẻ em"]],b=document.body,sw=document.getElementById("sw");
+const setB=k=>{b.dataset.board=k;[...sw.children].forEach(x=>x.classList.toggle("on",x.dataset.k==k))};
+B.forEach(([k,n])=>{const e=document.createElement("button");e.dataset.k=k;e.innerHTML=`<u data-board="${k}"></u>${n}`;e.onclick=()=>setB(k);sw.append(e)});
+const setV=e=>{b.dataset.view=e.dataset.v;document.querySelectorAll("#vw button").forEach(x=>x.classList.toggle("on",x==e))};
+document.querySelectorAll("#vw button").forEach(e=>e.onclick=()=>setV(e));
+const T=document.getElementById("th"),setT=t=>{document.documentElement.dataset.theme=t;T.textContent=t=="dark"?"Sáng":"Tối"};T.onclick=()=>setT(document.documentElement.dataset.theme=="dark"?"light":"dark");
+const q=new URLSearchParams(location.search);setT(q.get("t")||"light");setB(q.get("b")||"wood");if(q.get("v"))setV(document.querySelector(`#vw [data-v="${q.get("v")}"]`));
+</script></body></html>

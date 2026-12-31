@@ -1,0 +1,54 @@
+{
+  "order": 8,
+  "view": "25d",
+  "square": {
+    "light": "#f4f3f0",
+    "dark": "#8c949c"
+  },
+  "side": "#4c5259",
+  "highlight": "#0f8b8d",
+  "pieces": {
+    "set": "classic",
+    "white": "#ffffff",
+    "whiteLine": "#2d333a",
+    "black": "#2d333a",
+    "blackLine": "#ffffff"
+  },
+  "three": {
+    "set": "classic",
+    "board": "slab",
+    "roughness": 0.12,
+    "metalness": 0.05,
+    "white": {
+      "main": "#f6f4ef",
+      "alt": "#f6f4ef",
+      "accent": "#f6f4ef",
+      "pop": "#f6f4ef"
+    },
+    "black": {
+      "main": "#30353c",
+      "alt": "#30353c",
+      "accent": "#30353c",
+      "pop": "#30353c"
+    },
+    "frame": "#4c5259"
+  },
+  "sound": {
+    "freq": 700,
+    "type": "sine"
+  },
+  "scene": {
+    "light": {
+      "sky": ["#b4cbd8", "#e4e8e6 60%", "#f3e6cf 92%"],
+      "near": "#728a72",
+      "mid": "#8fa58d",
+      "far": "#aab4bd"
+    },
+    "dark": {
+      "sky": ["#0e1116", "#252b33 60%", "#56504a 96%"],
+      "near": "#14181b",
+      "mid": "#1d2327",
+      "far": "#272d35"
+    }
+  }
+}

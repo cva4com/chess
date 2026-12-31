@@ -1,0 +1,147 @@
+---
+/** Logo tách hai link (AC-2): "Chess" về trang chủ cờ vua, "A4" về cva4.com. */
+import { ACTIVE_LOCALES, localizePath, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+const { locale, path } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const nav = [
+  { href: '', key: 'nav.home' },
+  { href: 'play/', key: 'nav.play' },
+] as const;
+---
+
+<header>
+  <div class="logo">
+    <a href={base}>Chess</a>
+    <a class="a4" href="https://cva4.com/">
+      A4
+    </a>
+  </div>
+  <nav>
+    {nav.map((n) => (
+      <a href={localizePath(locale, n.href)} aria-current={n.href === path ? 'page' : undefined}>
+        {t(locale, n.key)}
+      </a>
+    ))}
+  </nav>
+  <select class="btn" id="lang" aria-label={t(locale, 'nav.language')}>
+    {ACTIVE_LOCALES.map((l) => (
+      <option value={l.code} data-href={localizePath(l.code, path)} selected={l.code === locale} lang={l.htmlLang}>
+        {l.name}
+      </option>
+    ))}
+  </select>
+  <button type="button" class="btn theme" id="theme" aria-label={t(locale, 'nav.theme')} title={t(locale, 'nav.theme')}>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path>
+    </svg>
+  </button>
+</header>
+
+<script>
+  import { LOCALE_STORAGE_KEY } from '../i18n/locales';
+
+  const store = (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // localStorage bị chặn: vẫn đổi cho lần xem này
+    }
+  };
+  const lang = document.querySelector<HTMLSelectElement>('#lang')!;
+  // Bấm Back thì trình duyệt giữ lựa chọn cũ của ô chọn; đặt lại theo ngôn ngữ của trang.
+  addEventListener('pageshow', () => {
+    lang.value = [...lang.options].find((o) => o.defaultSelected)!.value;
+  });
+  lang.addEventListener('change', () => {
+    store(LOCALE_STORAGE_KEY, lang.value);
+    location.href = lang.selectedOptions[0].dataset.href!;
+  });
+  document.querySelector('#theme')!.addEventListener('click', () => {
+    const root = document.documentElement;
+    const now = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.dataset.theme = now === 'dark' ? 'light' : 'dark';
+    store('chess-a4:theme', root.dataset.theme);
+  });
+</script>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .logo a {
+    padding: 8px 0 4px;
+    text-decoration: none;
+  }
+  .logo .a4 {
+    padding: 8px 10px 4px;
+    border-radius: 10px;
+    background: var(--yellow);
+    color: var(--ink);
+    transform: rotate(-5deg);
+  }
+  nav {
+    display: flex;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--panel);
+    color: var(--on-panel);
+  }
+  nav a {
+    padding: 9px 16px 7px;
+    border-radius: 12px;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  nav a[aria-current] {
+    background: var(--orange);
+    color: var(--ink);
+  }
+  select {
+    max-width: 150px;
+  }
+  .theme {
+    padding: 0;
+    width: 48px;
+  }
+  @media (max-width: 640px) {
+    header {
+      flex-wrap: wrap;
+      padding: 8px 12px;
+    }
+    .logo {
+      margin-inline-end: auto;
+      font-size: 26px;
+    }
+    nav {
+      order: 1;
+      width: 100%;
+    }
+    nav a {
+      flex: 1;
+      text-align: center;
+    }
+    select {
+      max-width: 122px;
+      padding-inline: 10px;
+    }
+  }
+</style>

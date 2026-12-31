@@ -1,0 +1,113 @@
+---
+/** Khung chung: thẻ head, cảnh nền Đấu trường, header và footer. */
+import { alternates, getLocaleInfo, localizePath, t, type Locale } from '../i18n';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Đường dẫn trang không có base và mã ngôn ngữ, ví dụ `play/`. */
+  path?: string;
+  noindex?: boolean;
+  /** Ghi đè địa chỉ chuẩn (trang gốc). */
+  canonicalUrl?: string;
+}
+const { locale, title, description, path = '', noindex = false, canonicalUrl } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const info = getLocaleInfo(locale);
+const name = t(locale, 'site.name');
+const fullTitle = title ? `${title} · ${name}` : `${name}: ${t(locale, 'site.tagline')}`;
+const metaDescription = description ?? t(locale, 'site.description');
+const canonical = canonicalUrl ?? new URL(localizePath(locale, path), site).href;
+---
+
+<!doctype html>
+<html lang={info.htmlLang} dir={info.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates(path, site).map((l) => (
+          <link rel="alternate" hreflang={l.hreflang} href={l.href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(base, site).href} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={name} />
+        <meta property="og:title" content={title ?? fullTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta name="theme-color" content="#4fb3d4" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script is:inline>
+      // Đặt sáng / tối trước khi vẽ trang để không bị nháy. Chưa chọn thì theo hệ điều hành.
+      try {
+        const th = localStorage.getItem('chess-a4:theme');
+        if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
+      } catch {
+        // localStorage bị chặn
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <svg class="land" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path
+        d="M120 360V170h24v-20h18v20h22v-20h18v20h22v60h70V90h20V68h20v22h24V68h20v22h20v270zM960 360V130h20v-22h20v22h26v-22h20v22h20v90h74v-40h20v-20h20v20h26v190z"
+        fill="var(--far)"
+      ></path>
+      <path d="M0 250Q320 170 640 250T1280 230V360H0z" fill="var(--mid)"></path>
+      <path d="M0 310Q380 240 760 310T1280 300V360H0z" fill="var(--near)"></path>
+    </svg>
+    <a class="skip" href="#main">
+      {t(locale, 'skip')}
+    </a>
+    <Header locale={locale} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <a href="https://github.com/official-stockfish/Stockfish" rel="noopener">
+        {t(locale, 'footer.engine')}
+      </a>
+      <a href="https://github.com/cva4com/chess" rel="noopener">
+        {t(locale, 'footer.source')}
+      </a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .land {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: min(470px, 60vh);
+    z-index: -1;
+  }
+  body {
+    isolation: isolate;
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 24px;
+    padding: 12px 24px;
+    background: var(--panel);
+    color: var(--on-panel);
+    font-size: 15px;
+  }
+  footer a {
+    padding: 10px 0;
+  }
+</style>

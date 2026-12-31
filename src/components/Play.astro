@@ -1,0 +1,280 @@
+---
+/** Trang Chơi cờ theo mockup M1c. Hành vi nằm ở `src/play/play.ts`. */
+import { ACTIVE_LOCALES, getLocaleInfo, t, type Locale, type UiKey } from '../i18n';
+import en from '../i18n/ui/en.json';
+import { CHARACTER_IDS, characterArt, getCharacter } from '../characters';
+import { boardVars, THEMES, themeNameKey, VIEWS } from '../board/theme';
+import { pieceSvg } from '../board/sprites';
+import { LEVELS } from '../engine/levels';
+import type { PageData } from '../play/play';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const tr = (key: UiKey) => t(locale, key);
+const characters = CHARACTER_IDS.map((id) => getCharacter(id, locale));
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const data: PageData = {
+  ui: Object.fromEntries(Object.keys(en).map((k) => [k, tr(k as UiKey)])) as PageData['ui'],
+  lang: getLocaleInfo(locale).htmlLang,
+  engineUrl: `${base}engine/stockfish/stockfish-19-lite-single.js`,
+  langs: Object.fromEntries(ACTIVE_LOCALES.map((l) => [l.code, l.htmlLang])),
+  characters,
+};
+const viewNames = { '2d': '2D', '25d': '2.5D', '3d': '3D' };
+const clocks = ['0+0', '3+2', '5+0', '10+5', '30+0'];
+const clockName = (c: string) => {
+  const [m, s] = c.split('+');
+  return m === '0' ? tr('new.noClock') : tr('new.minutes').replace('{m}', m).replace('{s}', s);
+};
+const style = (vars: Record<string, string>) =>
+  Object.entries(vars)
+    .map(([k, v]) => `${k}:${v}`)
+    .join(';');
+---
+
+<h1 class="sr">{tr('nav.play')}</h1>
+<div class="vs">
+  <div>
+    <b id="nameLeft">{tr('you')}</b>
+    <span id="infoLeft">&nbsp;</span>
+  </div>
+  <div id="bar" role="img" data-left="w"></div>
+  <div>
+    <b id="nameRight"></b>
+    <span id="infoRight">&nbsp;</span>
+  </div>
+</div>
+
+<div class="ring">
+  <div class="fig" data-figure="helper" data-mood="idle">
+    <div class="art"></div>
+    <strong></strong>
+  </div>
+  <div id="stage" data-view="25d">
+    <div id="board" class="board" role="group" aria-label={tr('board.aria')} dir="ltr"></div>
+    <div id="board3d" data-note={tr('board.loading3d')}></div>
+  </div>
+  <div class="fig" data-figure="rival" data-mood="idle">
+    <div class="art"></div>
+    <strong></strong>
+  </div>
+</div>
+
+<section id="dialog" data-role="helper">
+  <em id="speaker"></em>
+  <div>
+    <p id="line" aria-live="polite"></p>
+    <button type="button" class="btn main" id="retry" hidden>
+      {tr('engine.retry')}
+    </button>
+  </div>
+  <form id="commandForm">
+    <input
+      id="command"
+      name="command"
+      aria-label={tr('command.label')}
+      placeholder={tr('command.placeholder')}
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+    />
+    <button type="button" class="btn main" id="mic" aria-pressed="false" hidden>
+      {tr('command.speak')}
+    </button>
+  </form>
+</section>
+
+<div class="actions">
+  <button type="button" class="btn" id="new">
+    {tr('action.new')}
+  </button>
+  <button type="button" class="btn" id="undo">
+    {tr('action.undo')}
+  </button>
+  <button type="button" class="btn" id="hint">
+    {tr('action.hint')}
+  </button>
+  <button type="button" class="btn" id="toggleMoves" aria-expanded="false" aria-controls="moves">
+    {tr('action.moves')}
+  </button>
+  <button type="button" class="btn" id="flip">
+    {tr('action.flip')}
+  </button>
+  <button type="button" class="btn" id="openCharacters">
+    {tr('action.character')}
+  </button>
+  <button type="button" class="btn" id="openTheme">
+    {tr('action.board')}
+  </button>
+</div>
+
+<section id="moves" class="panel" aria-label={tr('action.moves')} hidden>
+  <p id="movesEmpty">{tr('moves.empty')}</p>
+  <ol id="moveList" dir="ltr"></ol>
+  <div class="row" dir="ltr">
+    {(
+      [
+        ['first', '|◀'],
+        ['prev', '◀'],
+        ['next', '▶'],
+        ['last', '▶|'],
+      ] as const
+    ).map(([id, sign]) => (
+      <button type="button" class="btn" data-goto={id} aria-label={tr(`moves.${id}`)}>
+        {sign}
+      </button>
+    ))}
+    <button type="button" class="btn" id="copyPgn">
+      {tr('moves.copy')}
+    </button>
+  </div>
+</section>
+
+<dialog id="newDialog" class="panel">
+  <form method="dialog" id="newForm">
+    <h2>{tr('action.new')}</h2>
+    <fieldset>
+      <legend>{tr('new.opponent')}</legend>
+      <label>
+        <input type="radio" name="opponent" value="engine" checked />
+        {tr('new.engine')}
+      </label>
+      <label>
+        <input type="radio" name="opponent" value="friend" />
+        {tr('new.friend')}
+      </label>
+    </fieldset>
+    <div id="engineOptions">
+      <label class="range">
+        <span>
+          {tr('new.level')}: <output id="levelValue">3</output>
+        </span>
+        <input type="range" name="level" min="1" max={LEVELS.length} value="3" />
+      </label>
+      <fieldset>
+        <legend>{tr('new.color')}</legend>
+        <label>
+          <input type="radio" name="color" value="w" checked />
+          {tr('white')}
+        </label>
+        <label>
+          <input type="radio" name="color" value="b" />
+          {tr('black')}
+        </label>
+        <label>
+          <input type="radio" name="color" value="random" />
+          {tr('new.random')}
+        </label>
+      </fieldset>
+    </div>
+    <fieldset>
+      <legend>{tr('new.clock')}</legend>
+      {clocks.map((c, i) => (
+        <label>
+          <input type="radio" name="clock" value={c} checked={i === 0} />
+          {clockName(c)}
+        </label>
+      ))}
+    </fieldset>
+    <div class="row">
+      <button type="submit" class="btn main">
+        {tr('dialog.start')}
+      </button>
+      <button type="button" class="btn" data-close>
+        {tr('dialog.close')}
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="themeDialog" class="panel">
+  <form method="dialog" id="themeForm">
+    <h2>{tr('action.board')}</h2>
+    <fieldset>
+      <legend>{tr('view.label')}</legend>
+      {VIEWS.map((v) => (
+        <label>
+          <input type="radio" name="view" value={v} />
+          {viewNames[v]}
+        </label>
+      ))}
+    </fieldset>
+    <fieldset class="cards">
+      <legend>{tr('board.label')}</legend>
+      {THEMES.map((th) => (
+        <label class="card">
+          <input type="radio" name="theme" value={th.id} />
+          <span class="mini" style={style(boardVars(th))} aria-hidden="true">
+            <span set:html={pieceSvg(th.pieces.set, 'wq')} />
+            <span set:html={pieceSvg(th.pieces.set, 'bn')} />
+          </span>
+          <span>
+            {tr(themeNameKey(th.id))}, {viewNames[th.view]}
+          </span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="row">
+      <button type="button" class="btn main" data-close>
+        {tr('dialog.close')}
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="characterDialog" class="panel">
+  <form method="dialog" id="characterForm">
+    <h2>{tr('action.character')}</h2>
+    {(['helper', 'rival'] as const).map((role) => (
+      <fieldset class="cards">
+        <legend>{tr(role)}</legend>
+        {characters.map((c) => (
+          <label class="card person">
+            <input type="radio" name={role} value={c.id} />
+            <span class="art" set:html={characterArt(c.id)} />
+            <span>{c.name}</span>
+            <small>{c.about}</small>
+          </label>
+        ))}
+      </fieldset>
+    ))}
+    <label class="check">
+      <input type="checkbox" name="voice" checked />
+      {tr('voice.label')}
+    </label>
+    <div class="row">
+      <button type="button" class="btn main" data-close>
+        {tr('dialog.close')}
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="promoteDialog" class="panel">
+  <h2>{tr('promote.title')}</h2>
+  <div class="row">
+    {(['q', 'r', 'b', 'n'] as const).map((p) => (
+      <button type="button" class="btn promote" value={p} aria-label={tr(`piece.${p}`)}>
+        <span class="of-w" set:html={pieceSvg('classic', `w${p}`)} />
+        <span class="of-b" set:html={pieceSvg('classic', `b${p}`)} />
+      </button>
+    ))}
+  </div>
+</dialog>
+
+{CHARACTER_IDS.map((id) => (
+  <template id={`art-${id}`} set:html={characterArt(id)} />
+))}
+<script is:inline type="application/json" id="playData" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+<script>
+  import { startPlay, type PageData } from '../play/play';
+
+  startPlay(JSON.parse(document.getElementById('playData')!.textContent!) as PageData);
+</script>
+
+<style is:global>
+  @import '../styles/play.css';
+</style>

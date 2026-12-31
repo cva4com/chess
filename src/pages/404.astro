@@ -1,0 +1,38 @@
+---
+/** GitHub Pages chỉ có một file 404.html, nên trang mang chữ của mọi ngôn ngữ và chọn theo địa chỉ. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ACTIVE_LOCALES, localizePath, t } from '../i18n';
+---
+
+<BaseLayout locale="en" title={t('en', 'notFound.title')} noindex>
+  {ACTIVE_LOCALES.map((l) => (
+    <div class="nf" data-lang={l.code} lang={l.htmlLang} dir={l.dir} hidden={l.code !== 'en'}>
+      <h1>{t(l.code, 'notFound.title')}</h1>
+      <p>{t(l.code, 'notFound.body')}</p>
+      <a class="btn main" href={localizePath(l.code)}>
+        {t(l.code, 'nav.home')}
+      </a>
+    </div>
+  ))}
+</BaseLayout>
+
+<script>
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  const lang = location.pathname.slice(base.length).split('/')[0];
+  const all = [...document.querySelectorAll<HTMLElement>('.nf')];
+  const mine = all.find((el) => el.dataset.lang === lang);
+  if (mine) all.forEach((el) => (el.hidden = el !== mine));
+</script>
+
+<style>
+  .nf {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    padding-top: 14vh;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 52px);
+  }
+</style>

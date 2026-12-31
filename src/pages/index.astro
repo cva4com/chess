@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Home from '../components/Home.astro';
+import LocaleRedirect from '../components/LocaleRedirect.astro';
+
+const root = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href;
+---
+
+<BaseLayout locale="en" canonicalUrl={root}>
+  <LocaleRedirect slot="head" />
+  <Home locale="en" />
+</BaseLayout>

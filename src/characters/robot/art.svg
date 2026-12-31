@@ -1,0 +1,16 @@
+<svg viewBox="0 0 120 140" aria-hidden="true">
+  <g class="a-arms"><path d="M34 106Q14 108 12 90M86 106q20-4 22-24" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round" /></g>
+  <path d="M32 138c0-34 10-48 28-48s28 14 28 48z" fill="#fff" stroke="#111" stroke-width="4" />
+  <rect x="45" y="103" width="30" height="20" rx="6" fill="#b8f400" stroke="#111" stroke-width="3" />
+  <path d="M50 119l4.500-12h2l4.500 12M52 115h7M68 119v-12l-6 8h9" stroke="#111" stroke-width="2.600" fill="none" stroke-linejoin="round" />
+  <g class="a-head">
+    <path d="M60 8v14" stroke="#111" stroke-width="4" />
+    <circle cx="60" cy="8" r="6" fill="#b8f400" stroke="#111" stroke-width="3" />
+    <rect x="18" y="20" width="84" height="62" rx="24" fill="#fff" stroke="#111" stroke-width="4" />
+    <rect x="29" y="32" width="62" height="38" rx="16" fill="#15151f" />
+    <g class="a-eyes"><circle cx="47" cy="48" r="6" fill="#b8f400" /><circle cx="73" cy="48" r="6" fill="#b8f400" /></g>
+    <g class="a-smile"><path d="M51 60q9 7 18 0" stroke="#b8f400" stroke-width="4" fill="none" stroke-linecap="round" /></g>
+    <g class="a-frown"><path d="M51 64q9-7 18 0" stroke="#b8f400" stroke-width="4" fill="none" stroke-linecap="round" /></g>
+    <g class="a-talk"><ellipse cx="60" cy="61" rx="8" ry="5" fill="#b8f400" /></g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg viewBox="0 0 160 190" aria-hidden="true">
+  <g class="a-tail"><path d="M128 176c30-6 28-44 12-54" stroke="#e8662a" stroke-width="13" fill="none" stroke-linecap="round" /></g>
+  <path d="M36 188c0-46 14-70 44-70s44 24 44 70z" fill="#2f5f93" stroke="#fff" stroke-width="3" />
+  <path d="M66 120l14 20 14-20-14-6z" fill="#fff3e2" />
+  <path d="M84 142l-14 20h10l-6 18 18-24H82l8-14z" fill="#ffd23f" />
+  <g class="a-head">
+    <path d="M24 24l34 18h44l34-18c6 22 6 44 0 58-8 24-30 38-56 38S32 106 24 82c-6-14-6-36 0-58z" fill="#ff8a3d" />
+    <path d="M32 36l18 10-14 12zM128 36l-18 10 14 12z" fill="#ffd0b0" />
+    <path d="M80 78c20 0 34 10 34 22-8 12-20 18-34 18s-26-6-34-18c0-12 14-22 34-22z" fill="#fff3e2" />
+    <path d="M22 56q58-20 116 0v12q-58-20-116 0z" fill="#0f8b8d" />
+    <g class="a-eyes">
+      <path d="M42 74l26 8c-2 10-20 12-26-8zM118 74l-26 8c2 10 20 12 26-8z" fill="#fff" />
+      <circle cx="59" cy="81" r="4.500" fill="#16202c" /><circle cx="101" cy="81" r="4.500" fill="#16202c" />
+    </g>
+    <path d="M74 90h12l-6 7z" fill="#16202c" />
+    <g class="a-smile">
+      <path d="M80 97c0 9-12 10-17 5M80 97c3 10 18 8 22-3" stroke="#16202c" stroke-width="3.500" fill="none" stroke-linecap="round" />
+      <path d="M93 101l3 8 4-9z" fill="#fff" stroke="#16202c" stroke-width="1.500" />
+    </g>
+    <g class="a-frown"><path d="M66 108q14-12 28 0" stroke="#16202c" stroke-width="3.500" fill="none" stroke-linecap="round" /></g>
+    <g class="a-talk"><path d="M68 100h24q-2 14-12 14t-12-14z" fill="#7a1f1f" stroke="#16202c" stroke-width="3" stroke-linejoin="round" /></g>
+    <path d="M40 98l-24-4M42 106l-22 6M120 98l24-4M118 106l22 6" stroke="#16202c" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>

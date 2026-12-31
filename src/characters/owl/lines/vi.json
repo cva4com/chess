@@ -1,0 +1,28 @@
+{
+  "startHelper": ["Cứ từ từ. Hãy nhìn cả bàn cờ trước đã.", "Ta cùng nghĩ nhé. Bắt đầu từ trung tâm."],
+  "startRival": ["Chào bạn. Mong có một ván cờ sâu sắc.", "Tôi đã chờ một ván cờ hay."],
+  "moved": ["{move}. Xem nước này dẫn tới đâu.", "{move}. Một ý tưởng đáng chú ý."],
+  "best": ["{move}. Đẹp lắm. Bạn nhìn rất rõ.", "{move}. Nước mạnh nhất ở thế này."],
+  "good": ["{move}. Một nước hợp lý.", "{move}. Thế cờ của bạn vẫn vững."],
+  "inaccuracy": ["{move}. Đi được, dù có nước tích cực hơn.", "{move}. Trước khi đi, hãy so sánh hai ý tưởng."],
+  "mistake": ["{move}. Nước này giúp đối thủ. Họ đang doạ gì?", "{move}. Hãy tìm quân không được bảo vệ trước khi đi."],
+  "blunder": [
+    "{move}. Lỡ tay nặng rồi. Đi lại và tìm xem quân nào bị bỏ quên.",
+    "{move}. Ai cũng từng như vậy. Đi lại và nhìn thêm lần nữa nhé."
+  ],
+  "missedMate": ["{move}. Vừa rồi có nước chiếu hết. Luôn xét mọi nước chiếu trước."],
+  "reply": ["{move}. Hãy nghĩ xem vì sao.", "{move}.", "{move}. Bây giờ bạn sẽ làm gì?"],
+  "capture": ["{move}. Quân đó đứng một mình.", "{move}. Trao đổi ý tưởng thôi."],
+  "check": ["{move}. Vua của bạn cần được chăm sóc.", "{move}. Che, bắt hoặc tránh."],
+  "castle": ["{move}. Vua đã có chỗ trú.", "{move}. An toàn là trên hết."],
+  "promote": ["{move}. Kiên nhẫn đã được đền đáp."],
+  "rivalWin": ["Ván cờ kết thúc. Bạn đã chơi rất dũng cảm.", "Hôm nay tôi thắng. Ta tìm bước ngoặt của ván cờ nhé?"],
+  "rivalLose": ["Hay lắm. Tôi vừa học được một điều.", "Chiến thắng đẹp. Bạn xứng đáng."],
+  "helperWin": ["Chiến thắng xứng đáng. Hãy nhớ cảm giác này.", "Bạn làm được rồi. Bình tĩnh thì thắng."],
+  "helperLose": ["Mỗi ván thua là một bài học. Thử lại nhé?", "Ta thua, nhưng giờ ta biết nhiều hơn."],
+  "draw": ["Hoà. Cả hai bên đều thủ tốt.", "Hoà bình trên bàn cờ."],
+  "hint": ["Hãy xem xét {move}.", "{move} thì sao? Xem nó kiểm soát những ô nào."],
+  "unclear": ["Có hai khả năng: {options}. Bạn muốn nước nào?"],
+  "unknown": ["Tôi chưa hiểu. Hãy nói tên ô, ví dụ d4, hoặc tên quân, ví dụ mã f3."],
+  "undo": ["Ta nhìn lại nhé.", "Đi lại là một cách học tốt."]
+}

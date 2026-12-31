@@ -1,0 +1,235 @@
+/* Phong cách Đấu trường (mockup M1c). Màu chỉ khai báo ở đây; mẫu bàn cờ đổi được cảnh nền qua --sky-light... */
+@import '@fontsource-variable/baloo-2';
+
+:root {
+  color-scheme: light;
+  --font: 'Baloo 2 Variable', system-ui, sans-serif;
+  --ink: #10243c;
+  --text: #10243c;
+  --panel: #10243c;
+  --on-panel: #fff;
+  --surface: #fff;
+  --surface-edge: #a9b9c9;
+  --yellow: #ffd23f;
+  --yellow-edge: #c08c00;
+  --orange: #ff7a1a;
+  --focus: #10243c;
+  --sky: var(--sky-light, linear-gradient(#4fb3d4, #a9e0e4 45%, #ffe2ae 78%));
+  --near: var(--near-light, #3b8557);
+  --mid: var(--mid-light, #5aa56b);
+  --far: var(--far-light, #6f8fb0);
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --text: #fff;
+    --panel: #071021;
+    --focus: #ffd23f;
+    --sky: var(--sky-dark, linear-gradient(#0c1730, #1d3a66 55%, #c2603a 92%));
+    --near: var(--near-dark, #122c30);
+    --mid: var(--mid-dark, #1c3f3f);
+    --far: var(--far-dark, #16294a);
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --text: #fff;
+  --panel: #071021;
+  --focus: #ffd23f;
+  --sky: var(--sky-dark, linear-gradient(#0c1730, #1d3a66 55%, #c2603a 92%));
+  --near: var(--near-dark, #122c30);
+  --mid: var(--mid-dark, #1c3f3f);
+  --far: var(--far-dark, #16294a);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--near);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+  font: 600 17px/1.4 var(--font);
+  color: var(--text);
+  background: var(--sky);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 2px 17px 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--surface-edge);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--surface-edge);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.btn.main {
+  background: var(--yellow);
+  box-shadow: 0 4px 0 var(--yellow-edge);
+}
+.skip {
+  position: absolute;
+  inset-inline-start: -999px;
+}
+.skip:focus {
+  inset-inline-start: 8px;
+  top: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+/* Nhân vật: các nhóm a-* trong art.svg */
+.art svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 0 rgb(16 36 60 / 0.25));
+}
+.art g {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+.a-talk,
+.a-frown {
+  display: none;
+}
+[data-mood='sad'] .a-frown {
+  display: inline;
+}
+[data-mood='sad'] .a-smile {
+  display: none;
+}
+[data-talking] .a-talk {
+  display: inline;
+}
+[data-talking] :is(.a-smile, .a-frown) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .a-head {
+    animation: sway 5s ease-in-out infinite;
+  }
+  .art .a-eyes {
+    transform-origin: 50% 50%;
+    animation: blink 4.6s infinite;
+  }
+  .a-tail {
+    animation: sway 2.4s ease-in-out infinite;
+  }
+  .a-arms {
+    animation: lift 3.6s ease-in-out infinite;
+  }
+  [data-talking] .a-talk {
+    animation: talk 0.24s ease-in-out infinite alternate;
+  }
+  [data-mood='happy'] .art svg {
+    animation: hop 0.55s ease-out 3;
+  }
+  [data-mood='think'] .a-head {
+    animation: tilt 1.6s ease-in-out infinite alternate;
+  }
+  [data-mood='sad'] .a-head {
+    animation: none;
+    transform: translateY(5%) rotate(-4deg);
+  }
+}
+@keyframes sway {
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes lift {
+  50% {
+    transform: translateY(-3%);
+  }
+}
+@keyframes talk {
+  from {
+    transform: scaleY(0.45);
+  }
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-9%);
+  }
+}
+@keyframes tilt {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}

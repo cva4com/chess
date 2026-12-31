@@ -1,0 +1,16 @@
+{
+  "order": 2,
+  "name": {
+    "en": "Sage Owl",
+    "vi": "Cú Sage"
+  },
+  "about": {
+    "en": "Calm and patient. Good for learning.",
+    "vi": "Điềm đạm, kiên nhẫn. Hợp với người mới học."
+  },
+  "voice": {
+    "pitch": 0.75,
+    "rate": 0.9,
+    "pick": 1
+  }
+}

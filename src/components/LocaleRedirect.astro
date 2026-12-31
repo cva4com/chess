@@ -1,0 +1,43 @@
+---
+/**
+ * Chuyển trang không có mã ngôn ngữ (`/chess/`, `/chess/play/`) sang ngôn ngữ đã chọn, hoặc ngôn ngữ trình duyệt.
+ * Đi từ một trang trong site (bấm logo "Chess") thì ở lại, vì `/chess/` cũng là trang chủ (AC-2).
+ */
+import { ACTIVE_LOCALES, localizePath } from '../i18n';
+
+interface Props {
+  path?: string;
+  /** Luôn chuyển, kể cả khi đi từ trong site. */
+  always?: boolean;
+}
+const { path = '', always = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const codes = ACTIVE_LOCALES.map((l) => l.code);
+---
+
+<noscript>
+  <meta http-equiv="refresh" content={`0; url=${localizePath('en', path)}`} />
+</noscript>
+<meta name="locale-redirect" content={JSON.stringify({ base, path, always, codes })} />
+<script>
+  import { LOCALE_STORAGE_KEY } from '../i18n/locales';
+  import { matchBrowserLanguage } from '../i18n/detect';
+
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="locale-redirect"]')!;
+  const { base, path, always, codes } = JSON.parse(meta.content) as {
+    base: string;
+    path: string;
+    always: boolean;
+    codes: string[];
+  };
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem(LOCALE_STORAGE_KEY);
+  } catch {
+    // localStorage bị chặn
+  }
+  const target =
+    saved && codes.includes(saved) ? saved : matchBrowserLanguage(navigator.languages ?? [navigator.language], codes);
+  const inside = document.referrer.startsWith(location.origin + base);
+  if (always || !inside || target !== 'en') location.replace(`${base}${target}/${path}`);
+</script>

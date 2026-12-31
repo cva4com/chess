@@ -1,0 +1,9 @@
+dist
+node_modules
+.astro
+package-lock.json
+public/engine
+test-results
+playwright-report
+docs
+README.md

@@ -1,0 +1,16 @@
+{
+  "order": 1,
+  "name": {
+    "en": "A4 Bot",
+    "vi": "Rô-bốt A4"
+  },
+  "about": {
+    "en": "Cheerful, short, loves numbers.",
+    "vi": "Vui tính, nói ngắn, mê con số."
+  },
+  "voice": {
+    "pitch": 1.35,
+    "rate": 1.08,
+    "pick": 0
+  }
+}

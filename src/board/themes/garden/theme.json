@@ -1,0 +1,55 @@
+{
+  "order": 10,
+  "view": "3d",
+  "square": {
+    "light": "#f3efd6",
+    "dark": "#5b3f63"
+  },
+  "side": "#6d4a86",
+  "highlight": "#c96a1f",
+  "pieces": {
+    "set": "garden",
+    "white": "#f7b8c0",
+    "whiteLine": "#8f2f45",
+    "black": "#4a2740",
+    "blackLine": "#f3c7d6"
+  },
+  "three": {
+    "set": "garden",
+    "board": "slab",
+    "roughness": 0.18,
+    "metalness": 0,
+    "white": {
+      "main": "#f2aeb8",
+      "alt": "#a9d3ae",
+      "accent": "#b8323c",
+      "pop": "#f4d64a"
+    },
+    "black": {
+      "main": "#33202f",
+      "alt": "#4d2439",
+      "accent": "#7d1f33",
+      "pop": "#d8c98a"
+    },
+    "frame": "#6d4a86",
+    "band": "#2f2138"
+  },
+  "sound": {
+    "freq": 480,
+    "type": "sine"
+  },
+  "scene": {
+    "light": {
+      "sky": ["#a9d8e6", "#f3dfe6 60%", "#ffe9c0 92%"],
+      "near": "#83b98f",
+      "mid": "#a9d3ae",
+      "far": "#d9a9c4"
+    },
+    "dark": {
+      "sky": ["#160f20", "#3b2347 60%", "#a34d6d 96%"],
+      "near": "#1c2726",
+      "mid": "#2c3b38",
+      "far": "#3a2546"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "order": 3,
+  "name": {
+    "en": "Blitz Cat",
+    "vi": "Mèo Blitz"
+  },
+  "about": {
+    "en": "Impatient and a bit cheeky.",
+    "vi": "Nóng vội, thích cà khịa nhẹ."
+  },
+  "voice": {
+    "pitch": 1.15,
+    "rate": 1.2,
+    "pick": 2
+  }
+}

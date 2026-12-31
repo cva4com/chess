@@ -1,0 +1,18 @@
+---
+/** Địa chỉ ngắn `/chess/play/`: chuyển sang trang Chơi cờ của ngôn ngữ người xem. */
+import LocaleRedirect from '../components/LocaleRedirect.astro';
+import { localizePath } from '../i18n';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Chess A4</title>
+    <LocaleRedirect path="play/" always />
+  </head>
+  <body>
+    <a href={localizePath('en', 'play/')}>Play</a>
+  </body>
+</html>

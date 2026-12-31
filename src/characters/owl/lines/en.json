@@ -1,0 +1,31 @@
+{
+  "startHelper": ["Take your time. Look at the whole board first.", "Let us think together. Start with the centre."],
+  "startRival": ["Good evening. A thoughtful game, please.", "I have been waiting for a good game."],
+  "moved": ["{move}. Let us see what it brings.", "{move}. An idea worth watching."],
+  "best": ["{move}. Beautiful. You saw it clearly.", "{move}. The strongest move here."],
+  "good": ["{move}. A sensible move.", "{move}. Your position stays healthy."],
+  "inaccuracy": ["{move}. Playable, though a more active move was there.", "{move}. Before moving, compare two ideas."],
+  "mistake": [
+    "{move}. This helps your opponent. What do they threaten now?",
+    "{move}. Look for undefended pieces before you move."
+  ],
+  "blunder": [
+    "{move}. A serious slip. Undo it and find what was left undefended.",
+    "{move}. Everyone does this once. Take it back and look again."
+  ],
+  "missedMate": ["{move}. There was a checkmate. Always look at every check first."],
+  "reply": ["{move}. Think about why.", "{move}.", "{move}. What would you do now?"],
+  "capture": ["{move}. That piece stood alone.", "{move}. An exchange of ideas."],
+  "check": ["{move}. Your king needs care.", "{move}. Block, capture or move away."],
+  "castle": ["{move}. The king finds shelter.", "{move}. Safety first."],
+  "promote": ["{move}. Patience is rewarded."],
+  "rivalWin": ["The game is over. You played with courage.", "I win today. Shall we look for the turning point?"],
+  "rivalLose": ["Well played. I learned something.", "A fine victory. You earned it."],
+  "helperWin": ["A well-earned win. Remember how it felt.", "You did it. Calm thinking wins games."],
+  "helperLose": ["Every loss is a lesson. Shall we try again?", "We lost, and we know more now."],
+  "draw": ["A draw. Both sides defended well.", "Peace on the board."],
+  "hint": ["Consider {move}.", "What about {move}? See which squares it controls."],
+  "unclear": ["There are two possibilities: {options}. Which do you mean?"],
+  "unknown": ["I did not understand. Name a square, like d4, or a piece, like knight f3."],
+  "undo": ["Let us look again.", "Taking a move back is a good way to learn."]
+}
